@@ -7,28 +7,19 @@ int solve() {
   cin >> n;
   vector<int> a(n);
   for (int& i: a) cin >> i;
-  vector<pair<int,int>> dolls;
+  map<int,int> counts;
   int max_count = 0;
   for (const int& i: a) {
     counts[i]++;
     max_count = max(max_count,counts[i]);
   }
   
+  int last = 0, lastkey = 0, ret = 0;
   for (auto& [k,v]: counts) {
-    for (int i = 0; i < v; i++) dolls[i].insert(k);
-  }
-  
-  int ret = 0;
-  for (int i = 0; i < max_count; i++) {
-    while (!dolls[i].empty()) {
-      int last = *dolls[i].begin();
-      dolls[i].erase(last);
-      while (!dolls[i].empty() && *dolls[i].begin() == last+1) {
-        last = *dolls[i].begin();
-        dolls[i].erase(last);
-      }
-      ret++;
-    }
+    if (k != lastkey+1) last = 0;
+    ret += max(v-last, 0);
+    lastkey = k;
+    last = v;
   }
   return ret;
 }
